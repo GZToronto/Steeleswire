@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Caulking Matching — Self-Contained Wireframe</title>
+<style>
+:root{
+  --font-sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --color-text-primary:#171717;
+  --color-text-secondary:#5f5f5f;
+  --color-text-tertiary:#8f8f8f;
+  --color-border-primary:#7b7b7b;
+  --color-border-secondary:#cfcfcf;
+  --color-border-tertiary:#e5e5e5;
+  --color-background-primary:#ffffff;
+  --color-background-secondary:#fafafa;
+  --color-background-tertiary:#f1f1f1;
+  --color-accent:#f6f0e8;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:#fff;font-family:var(--font-sans);color:var(--color-text-primary);padding:20px;}
+.wf{width:100%;max-width:1240px;margin:0 auto;border:0.5px solid var(--color-border-tertiary);background:var(--color-background-primary);}
+.row{display:flex;border-bottom:0.5px solid var(--color-border-tertiary);}
+.row:last-child{border-bottom:none;}
+.col{padding:16px 20px;border-right:0.5px solid var(--color-border-tertiary);}
+.col:last-child{border-right:none;}
+.box{background:var(--color-background-secondary);border:0.5px solid var(--color-border-secondary);padding:12px 14px;margin-bottom:8px;}
+.box:last-child{margin-bottom:0;}
+.label{font-size:11px;color:var(--color-text-secondary);font-weight:500;letter-spacing:.6px;margin-bottom:6px;}
+.val{font-size:13px;color:var(--color-text-primary);line-height:1.58;}
+.tag{display:inline-block;font-size:10px;font-weight:600;padding:3px 8px;border:0.5px solid var(--color-border-secondary);color:var(--color-text-secondary);margin-bottom:10px;text-transform:uppercase;letter-spacing:.7px;}
+.img-ph{background:var(--color-background-tertiary);border:0.5px solid var(--color-border-tertiary);display:flex;align-items:center;justify-content:center;color:var(--color-text-tertiary);font-size:11px;letter-spacing:.5px;text-align:center;padding:12px;}
+.divider{border:none;border-top:0.5px solid var(--color-border-tertiary);margin:12px 0;}
+.btn-ph{display:inline-block;border:0.5px solid var(--color-border-primary);padding:8px 16px;font-size:11px;font-weight:600;color:var(--color-text-primary);margin-top:8px;text-decoration:none;background:#fff;cursor:pointer;}
+.btn-ph.filled{background:var(--color-background-secondary);}
+.btn-stack{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;}
+.section-label{font-size:10px;font-weight:600;letter-spacing:1px;color:var(--color-text-tertiary);margin-bottom:10px;text-transform:uppercase;}
+.feature-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}
+.stats-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}
+.app-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;}
+.mini-note{font-size:12px;color:var(--color-text-secondary);line-height:1.5;}
+.accent-row{background:linear-gradient(180deg,#fdfbf8 0%, var(--color-accent) 100%);}
+.slider-indicator{display:flex;gap:8px;align-items:center;justify-content:center;padding:18px 0;}
+.slider-indicator span{width:8px;height:8px;border-radius:50%;background:var(--color-border-secondary);display:block;}
+.slider-indicator span.active{background:var(--color-text-secondary);}
+.cta-banner{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:20px;background:var(--color-background-secondary);}
+.photo-pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+@media (max-width: 980px){
+  .row{flex-direction:column;}
+  .col{border-right:none;border-bottom:0.5px solid var(--color-border-tertiary);}
+  .col:last-child{border-bottom:none;}
+  .feature-grid,.stats-grid,.photo-pair,.app-grid{grid-template-columns:1fr;}
+  .cta-banner{flex-direction:column;align-items:flex-start;}
+}
+</style>
+</head>
+<body>
+<div class="wf">
+
+  <!-- NAV -->
+  <div class="row" style="align-items:center;padding:12px 20px;gap:16px;">
+    <div style="display:flex;align-items:center;gap:10px;flex:1;">
+      <div style="width:36px;height:36px;background:var(--color-background-secondary);border:0.5px solid var(--color-border-secondary);display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--color-text-tertiary);">LOGO</div>
+      <div>
+        <div style="font-size:14px;font-weight:600;">Steeles Paint</div>
+        <div style="font-size:9px;color:var(--color-text-secondary);letter-spacing:2px;">DÉCOR STORE</div>
+      </div>
+    </div>
+    <a class="btn-ph" href="#cta">VISIT STORE</a>
+    <div style="font-size:11px;font-weight:600;color:var(--color-text-secondary);">≡ MENU</div>
+  </div>
+
+  <!-- HUEY BAR -->
+  <div class="row" style="padding:16px 20px;justify-content:center;">
+    <div style="width:100%;max-width:680px;border:0.5px solid var(--color-border-primary);display:flex;align-items:center;">
+      <div style="flex:1;padding:10px 16px;font-size:11px;color:var(--color-text-tertiary);letter-spacing:0.5px;">Search products or ask a project question.</div>
+      <div style="padding:10px 18px;border-left:0.5px solid var(--color-border-primary);font-size:11px;font-weight:600;color:var(--color-text-primary);white-space:nowrap;">Ask HUEY</div>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <div class="row accent-row">
+    <div class="col" style="flex:1.1;">
+      <div class="tag">Caulking Matching</div>
+      <div class="box">
+        <div class="label">Headline</div>
+        <div class="val" style="font-size:24px;font-weight:600;line-height:1.15;">Custom Colour-Matched Caulking</div>
+      </div>
+      <div class="box">
+        <div class="label">Lead copy</div>
+        <div class="val">At Steeles Paint, we use our custom-engineered caulking-matching system to produce caulking precisely matched to your paint or stain. The machine was designed specifically by us, enabling accurate, consistent colour matching at scale.</div>
+        <hr class="divider" />
+        <div class="val">The result is caulking that blends cleanly into cabinetry, trim, walls, siding, and millwork.</div>
+      </div>
+      <div class="stats-grid">
+        <div class="box" style="margin-bottom:0;">
+          <div class="label">Volume</div>
+          <div class="val" style="font-size:20px;font-weight:600;line-height:1.2;">100s / Week</div>
+        </div>
+        <div class="box" style="margin-bottom:0;">
+          <div class="label">System</div>
+          <div class="val" style="font-size:20px;font-weight:600;line-height:1.2;">Custom-Built</div>
+        </div>
+        <div class="box" style="margin-bottom:0;">
+          <div class="label">Match</div>
+          <div class="val" style="font-size:20px;font-weight:600;line-height:1.2;">Exact Colour</div>
+        </div>
+      </div>
+      <div class="btn-stack" id="cta">
+        <a class="btn-ph filled" href="#">Contact Us</a>
+        <a class="btn-ph" href="tel:4167434040">Call Us</a>
+      </div>
+    </div>
+    <div class="col" style="flex:.9;">
+      <div class="section-label">Video / slideshow concept</div>
+      <div class="box" style="min-height:270px;display:flex;flex-direction:column;justify-content:center;">
+        <div class="label" style="text-align:center;">Video — caulking matching machine in operation</div>
+        <div class="slider-indicator" aria-label="Slider indicator">
+          <span class="active"></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCALE & PRECISION -->
+  <div class="row">
+    <div class="col" style="flex:1.2;">
+      <div class="section-label">Scale &amp; precision</div>
+      <div class="box">
+        <div class="label">Body copy</div>
+        <div class="val" style="font-size:16px;font-weight:600;line-height:1.25;margin-bottom:8px;">Bring in Your Colour. We'll Match It Exactly.</div>
+        <div class="val">We produce hundreds of custom-matched tubes every week for residential, commercial, and large-scale millwork projects. Whether it's a specific Benjamin Moore shade, a Sherwin-Williams formula, or a custom stain, our system matches it with precision and consistency every time.</div>
+      </div>
+    </div>
+    <div class="col" style="flex:.8;">
+      <div class="section-label">Photo placeholders</div>
+      <div class="box" style="height:220px;display:flex;flex-direction:column;justify-content:center;margin-bottom:0;">
+        <div class="label" style="text-align:center;">Custom colour caulking photos</div>
+        <div class="slider-indicator" aria-label="Slider indicator">
+          <span class="active"></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- APPLICATIONS STRIP -->
+  <div class="row" style="flex-direction:column;padding:20px;">
+    <div class="section-label">Where custom caulking is used</div>
+    <div class="app-grid">
+      <div class="box" style="margin-bottom:0;text-align:center;">
+        <div class="img-ph" style="height:70px;margin-bottom:8px;">[ icon ]</div>
+        <div class="val" style="font-weight:600;font-size:12px;">Cabinetry</div>
+      </div>
+      <div class="box" style="margin-bottom:0;text-align:center;">
+        <div class="img-ph" style="height:70px;margin-bottom:8px;">[ icon ]</div>
+        <div class="val" style="font-weight:600;font-size:12px;">Trim</div>
+      </div>
+      <div class="box" style="margin-bottom:0;text-align:center;">
+        <div class="img-ph" style="height:70px;margin-bottom:8px;">[ icon ]</div>
+        <div class="val" style="font-weight:600;font-size:12px;">Walls</div>
+      </div>
+      <div class="box" style="margin-bottom:0;text-align:center;">
+        <div class="img-ph" style="height:70px;margin-bottom:8px;">[ icon ]</div>
+        <div class="val" style="font-weight:600;font-size:12px;">Siding</div>
+      </div>
+      <div class="box" style="margin-bottom:0;text-align:center;">
+        <div class="img-ph" style="height:70px;margin-bottom:8px;">[ icon ]</div>
+        <div class="val" style="font-weight:600;font-size:12px;">Millwork</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WHO WE SERVE -->
+  <div class="row" style="flex-direction:column;padding:20px;">
+    <div class="section-label">Who relies on this service</div>
+    <div class="feature-grid">
+      <div class="box" style="margin-bottom:0;">
+        <div class="label">Residential</div>
+        <div class="mini-note">Homeowners and renovation contractors who need caulking that disappears into finished surfaces.</div>
+      </div>
+      <div class="box" style="margin-bottom:0;">
+        <div class="label">Commercial</div>
+        <div class="mini-note">Property managers and commercial painters who require consistency across large jobs and repeat orders.</div>
+      </div>
+      <div class="box" style="margin-bottom:0;">
+        <div class="label">Millwork &amp; Fabrication</div>
+        <div class="mini-note">Millwork shops and cabinet makers who need colour-matched caulking at volume, on schedule.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHOTO GALLERY -->
+  <div class="row" style="flex-direction:column;padding:20px;">
+    <div class="section-label">Custom colours — photo gallery</div>
+    <div class="photo-pair">
+      <div class="box" style="margin-bottom:0;height:200px;display:flex;flex-direction:column;justify-content:center;">
+        <div class="label" style="text-align:center;">[ Custom colour tubes display ]</div>
+        <div class="slider-indicator"><span class="active"></span><span></span><span></span></div>
+      </div>
+      <div class="box" style="margin-bottom:0;height:200px;display:flex;flex-direction:column;justify-content:center;">
+        <div class="label" style="text-align:center;">[ Caulking applied — finished result ]</div>
+        <div class="slider-indicator"><span class="active"></span><span></span><span></span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FINAL CTA -->
+  <div class="row">
+    <div class="col" style="padding:0;width:100%;border-right:none;">
+      <div class="cta-banner">
+        <div>
+          <div class="section-label" style="margin-bottom:8px;">Call to action</div>
+          <div style="font-size:22px;font-weight:600;line-height:1.2;">Bring in your colour. We'll match it exactly.</div>
+          <div class="mini-note" style="margin-top:8px;max-width:700px;">Visit Steeles Paint or call us with your paint code, stain formula, or sample. We'll produce custom colour-matched caulking ready for your project.</div>
+        </div>
+        <div class="btn-stack" style="margin-top:0;">
+          <a class="btn-ph filled" href="#">Contact Us</a>
+          <a class="btn-ph" href="tel:4167434040">Call Us</a>
+          <a class="btn-ph" href="https://maps.google.com" target="_blank">Google Maps</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER TOP -->
+  <div class="row" style="background:var(--color-background-secondary);">
+    <div class="col" style="flex:1.4;">
+      <div style="width:32px;height:32px;background:var(--color-background-tertiary);border:0.5px solid var(--color-border-tertiary);display:flex;align-items:center;justify-content:center;font-size:9px;color:var(--color-text-tertiary);margin-bottom:8px;">LOGO</div>
+      <div style="font-size:13px;font-weight:600;">Steeles Paint</div>
+      <div style="font-size:9px;color:var(--color-text-secondary);letter-spacing:2px;margin-bottom:10px;">DÉCOR STORE</div>
+      <div style="font-size:11px;color:var(--color-text-secondary);line-height:1.8;">4190 Steeles Ave. West<br>Woodbridge Ontario L4L 3S8<br><br>Tel: 416-743-4040<br>info@steelespaint.com</div>
+    </div>
+    <div class="col" style="flex:1;">
+      <div class="label" style="font-weight:600;">Products</div>
+      <div style="font-size:11px;color:var(--color-text-secondary);line-height:2;">Commercial Paint<br>Exterior Paint<br>Interior Paint<br>Lacquers<br>Paint Tools &amp; Accessories<br>Painter Gear &amp; Safety<br>Primer<br>Specialty Paint<br>Stains<br>Wallpaper</div>
+    </div>
+    <div class="col" style="flex:1;">
+      <div class="label" style="font-weight:600;">Services</div>
+      <div style="font-size:11px;color:var(--color-text-secondary);line-height:2;"><span style="color:var(--color-text-primary);font-weight:600;">Custom Caulking</span><br>Custom Spray Paint<br>Decorating Consultation<br>Paint &amp; Stain Matching<br>Spray Machine Repair</div>
+    </div>
+    <div class="col" style="flex:1;">
+      <div class="label" style="font-weight:600;">Help</div>
+      <div style="font-size:11px;color:var(--color-text-secondary);line-height:2;">About Us<br>Find a Painter<br>How to Videos<br>Contact</div>
+    </div>
+  </div>
+
+  <!-- FOOTER MID -->
+  <div class="row" style="background:var(--color-background-secondary);">
+    <div class="col" style="flex:1.4;">
+      <div style="font-size:13px;font-weight:600;">Need Help? Ask HUEY.</div>
+      <div style="font-size:11px;color:var(--color-text-secondary);margin-top:8px;">© Steeles Paint 2026</div>
+    </div>
+    <div class="col" style="flex:1;">
+      <div class="label" style="font-weight:600;">Store Hours</div>
+      <div style="font-size:11px;color:var(--color-text-secondary);line-height:1.9;">Monday – Friday<br>6:30 a.m. – 4:00 p.m.<br><br>Saturday<br>7:30 a.m. – 3:00 p.m.<br><br>Sunday – Closed</div>
+    </div>
+    <div class="col" style="flex:1;">
+      <div class="label" style="font-weight:600;">Spray Centre Hours</div>
+      <div style="font-size:11px;color:var(--color-text-secondary);line-height:1.9;">Monday – Friday<br>7:00 a.m. – 4:00 p.m.<br><br>Saturday &amp; Sunday<br>Closed</div>
+    </div>
+    <div class="col" style="flex:0.8;display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap;">
+      <div style="width:28px;height:28px;border:0.5px solid var(--color-border-secondary);display:flex;align-items:center;justify-content:center;font-size:9px;color:var(--color-text-tertiary);">X</div>
+      <div style="width:28px;height:28px;border:0.5px solid var(--color-border-secondary);display:flex;align-items:center;justify-content:center;font-size:9px;color:var(--color-text-tertiary);">YT</div>
+      <div style="width:28px;height:28px;border:0.5px solid var(--color-border-secondary);display:flex;align-items:center;justify-content:center;font-size:9px;color:var(--color-text-tertiary);">IG</div>
+      <div style="width:28px;height:28px;border:0.5px solid var(--color-border-secondary);display:flex;align-items:center;justify-content:center;font-size:9px;color:var(--color-text-tertiary);">FB</div>
+      <div style="width:28px;height:28px;border:0.5px solid var(--color-border-secondary);display:flex;align-items:center;justify-content:center;font-size:9px;color:var(--color-text-tertiary);">MAP</div>
+    </div>
+  </div>
+
+  <!-- FOOTER BOTTOM -->
+  <div class="row" style="padding:10px 20px;background:var(--color-background-secondary);">
+    <div style="font-size:10px;color:var(--color-text-tertiary);">Service Areas: Toronto | Vaughan | Woodbridge | Richmond Hill | North York | Brampton | Mississauga</div>
+  </div>
+
+</div>
+</body>
+</html>

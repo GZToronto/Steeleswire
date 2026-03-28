@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Wallpaper — Self-Contained Wireframe</title>
+<style>
+:root{
+  --font-sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --color-text-primary:#171717;
+  --color-text-secondary:#5f5f5f;
+  --color-text-tertiary:#8f8f8f;
+  --color-border-primary:#7b7b7b;
+  --color-border-secondary:#cfcfcf;
+  --color-border-tertiary:#e5e5e5;
+  --color-background-primary:#ffffff;
+  --color-background-secondary:#fafafa;
+  --color-background-tertiary:#f1f1f1;
+  --color-accent:#f6f0e8;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:#fff;font-family:var(--font-sans);color:var(--color-text-primary);padding:20px;}
+.wf{width:100%;max-width:1240px;margin:0 auto;border:0.5px solid var(--color-border-tertiary);background:var(--color-background-primary);}
+.row{display:flex;border-bottom:0.5px solid var(--color-border-tertiary);}
+.row:last-child{border-bottom:none;}
+.col{padding:16px 20px;border-right:0.5px solid var(--color-border-tertiary);}
+.col:last-child{border-right:none;}
+.box{background:var(--color-background-secondary);border:0.5px solid var(--color-border-secondary);padding:12px 14px;margin-bottom:8px;}
+.box:last-child{margin-bottom:0;}
+.label{font-size:11px;color:var(--color-text-secondary);font-weight:500;letter-spacing:.6px;margin-bottom:6px;}
+.val{font-size:13px;color:var(--color-text-primary);line-height:1.58;}
+.tag{display:inline-block;font-size:10px;font-weight:600;padding:3px 8px;border:0.5px solid var(--color-border-secondary);color:var(--color-text-secondary);margin-bottom:10px;text-transform:uppercase;letter-spacing:.7px;}
+.img-ph{background:var(--color-background-tertiary);border:0.5px solid var(--color-border-tertiary);display:flex;align-items:center;justify-content:center;color:var(--color-text-tertiary);font-size:11px;letter-spacing:.5px;text-align:center;padding:12px;}
+.divider{border:none;border-top:0.5px solid var(--color-border-tertiary);margin:12px 0;}
+.btn-ph{display:inline-block;border:0.5px solid var(--color-border-primary);padding:8px 16px;font-size:11px;font-weight:600;color:var(--color-text-primary);margin-top:8px;text-decoration:none;background:#fff;cursor:pointer;}
+.btn-ph.filled{background:var(--color-background-secondary);}
+.section-label{font-size:10px;font-weight:600;letter-spacing:1px;color:var(--color-text-tertiary);margin-bottom:10px;text-transform:uppercase;}
+.accent-row{background:linear-gradient(180deg,#fdfbf8 0%, var(--color-accent) 100%);}
+.muted{color:var(--color-text-secondary);}
+.slider-indicator{display:flex;gap:8px;align-items:center;justify-content:center;padding:18px 0;}
+.slider-indicator span{width:8px;height:8px;border-radius:50%;background:var(--color-border-secondary);display:block;}
+.slider-indicator span.active{background:var(--color-text-secondary);}
+.brand-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;}
+.feature-stack{display:grid;gap:8px;}
+@media (max-width: 980px){
+  .row{flex-direction:column;}
+  .col{border-right:none;border-bottom:0.5px solid var(--color-border-tertiary);}
+  .col:last-child{border-bottom:none;}
+  .brand-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+</style>
+</head>
+<body>
+<div class="wf">
+
+  <!-- NAV -->
+  <div class="row" style="align-items:center;padding:12px 20px;gap:16px;">
+    <div style="display:flex;align-items:center;gap:10px;flex:1;">
+      <div style="width:36px;height:36px;background:var(--color-background-secondary);border:0.5px solid var(--color-border-secondary);display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--color-text-tertiary);">LOGO</div>
+      <div>
+        <div style="font-size:14px;font-weight:600;">Steeles Paint</div>
+        <div style="font-size:9px;color:var(--color-text-secondary);letter-spacing:2px;">DÉCOR STORE</div>
+      </div>
+    </div>
+    <div class="btn-ph">VISIT STORE</div>
+    <div style="font-size:11px;font-weight:500;color:var(--color-text-secondary);">≡ MENU</div>
+  </div>
+
+  <!-- HUEY BAR -->
+  <div class="row" style="padding:16px 20px;justify-content:center;">
+    <div style="width:100%;max-width:680px;border:0.5px solid var(--color-border-primary);display:flex;align-items:center;">
+      <div style="flex:1;padding:10px 16px;font-size:11px;color:var(--color-text-tertiary);letter-spacing:0.5px;">Search products or ask a project question.</div>
+      <div style="padding:10px 18px;border-left:0.5px solid var(--color-border-primary);font-size:11px;font-weight:600;color:var(--color-text-primary);white-space:nowrap;">Ask HUEY</div>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <div class="row accent-row">
+    <div class="col" style="flex:1;">
+      <div class="tag">Wallpaper</div>
+      <div class="box">
+        <div class="label">Headline</div>
+        <div class="val" style="font-size:24px;font-weight:600;line-height:1.15;">The Largest Wallpaper Library in Canada</div>
+      </div>
+      <div class="box">
+        <div class="label">Body copy</div>
+        <div class="val">We have the largest wallpaper library in the country. Browse wallpaper books at your own pace in our 1,000 sq ft Design Centre, borrow them to review at home, or sit down with us for personalized guidance. Whether your style is bold, subtle, textured, or classic, we help you refine your choices with clarity and confidence.</div>
+        <hr class="divider"/>
+        <div class="val" style="font-style:italic;">Design decisions shouldn't feel rushed. Here, they aren't.</div>
+        <hr class="divider"/>
+        <div class="val">Visit us and explore the brands we carry:</div>
+      </div>
+      <div class="box" style="display:flex;align-items:center;gap:14px;">
+        <div style="font-size:28px;font-weight:500;">800+</div>
+        <div style="font-size:11px;color:var(--color-text-secondary);font-weight:500;letter-spacing:0.5px;">BOOK LIBRARY</div>
+      </div>
+      <div class="btn-ph filled" style="margin-top:10px;">Visit Store</div>
+    </div>
+    <div class="col" style="flex:1;">
+      <div class="box" style="height:180px;display:flex;flex-direction:column;justify-content:center;margin-bottom:8px;"><div class="label" style="text-align:center;">Video / slideshow concept</div><div class="slider-indicator"><span class="active"></span><span></span><span></span></div></div>
+      <div class="box" style="height:140px;display:flex;flex-direction:column;justify-content:center;"><div class="label" style="text-align:center;">Photo placeholders</div><div class="slider-indicator"><span class="active"></span><span></span><span></span></div></div>
+    </div>
+  </div>
+
+  <!-- BRAND LOGOS -->
+  <div class="row" style="flex-direction:column;padding:20px;">
+    <div class="section-label">Brand partner logos</div>
+    <div class="brand-grid">
+      <div class="img-ph" style="height:52px;font-size:10px;">Ontario Wallcoverings</div>
+      <div class="img-ph" style="height:52px;font-size:10px;">York Wallcoverings</div>
+      <div class="img-ph" style="height:52px;font-size:10px;">Crown Surface Solutions</div>
+      <div class="img-ph" style="height:52px;font-size:10px;">Galerie Wallcoverings</div>
+      <div class="img-ph" style="height:52px;font-size:10px;">JF Fabrics & Murals</div>
+      <div class="img-ph" style="height:52px;font-size:10px;">Metro Wallcoverings</div>
+    </div>
+  </div>
+
+  <!-- PHOTO STRIP -->
+  <div class="row">
+    <div class="col" style="flex:2;">
+      <div class="section-label">Photo — large</div>
+      <div class="box" style="height:180px;display:flex;flex-direction:column;justify-content:center;"><div class="label" style="text-align:center;">Photo placeholders</div><div class="slider-indicator"><span class="active"></span><span></span><span></span></div></div>
+    </div>
+    <div class="col" style="flex:1;">
+      <div class="section-label">Photo</div>
+      <div class="box" style="height:180px;display:flex;flex-direction:column;justify-content:center;"><div class="label" style="text-align:center;">Photo placeholders</div><div class="slider-indicator"><span class="active"></span><span></span><span></span></div></div>
+    </div>
+    <div class="col" style="flex:1;">
+      <div class="section-label">Photo</div>
+      <div class="box" style="height:180px;display:flex;flex-direction:column;justify-content:center;"><div class="label" style="text-align:center;">Photo placeholders</div><div class="slider-indicator"><span class="active"></span><span></span><span></span></div></div>
+    </div>
+  </div>
+
+  <!-- BODY COPY SPLIT -->
+  <div class="row">
+    <div class="col" style="flex:1;">
+      <div class="box">
+        <div class="label">Heading</div>
+        <div class="val" style="font-size:16px;font-weight:500;">Canada's Largest Paint Store</div>
+      </div>
+      <div class="box">
+        <div class="label">Body</div>
+        <div class="val">We have the largest wallpaper library in the country. Browse wallpaper books at your own pace in our 1,000 sq ft Design Centre, borrow them to review at home, or sit down with us for personalized guidance. Whether your style is bold, subtle, textured, or classic, we help you refine your choices with clarity and confidence. Design decisions shouldn't feel rushed. Here, they aren't.</div>
+      </div>
+      <div class="box">
+        <div class="label">Sub-heading</div>
+        <div class="val">Visit us and explore the brands we carry:</div>
+      </div>
+      <div class="btn-ph filled">Visit Store</div>
+    </div>
+    <div class="col" style="flex:1;">
+      <div class="section-label">Features</div>
+      <div class="box">
+        <div class="label">01</div>
+        <div class="val" style="font-weight:500;">Browse at your own pace</div>
+        <div class="val" style="font-size:12px;color:var(--color-text-secondary);margin-top:4px;">800+ books in our 1,000 sq ft Design Centre — no appointment needed.</div>
+      </div>
+      <div class="box">
+        <div class="label">02</div>
+        <div class="val" style="font-weight:500;">Borrow books home</div>
+        <div class="val" style="font-size:12px;color:var(--color-text-secondary);margin-top:4px;">Take wallpaper books home to review in your own light and space.</div>
+      </div>
+      <div class="box">
+        <div class="label">03</div>
+        <div class="val" style="font-weight:500;">Personalized guidance</div>
+        <div class="val" style="font-size:12px;color:var(--color-text-secondary);margin-top:4px;">Sit with our designers for tailored recommendations and colour advice.</div>
+      </div>
+      <div class="box">
+        <div class="label">04</div>
+        <div class="val" style="font-weight:500;">Six premium brands</div>
+        <div class="val" style="font-size:12px;color:var(--color-text-secondary);margin-top:4px;">From bold murals to refined textures — all under one roof.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER TOP -->
+  <div class="row" style="background:var(--color-background-secondary);">
+    <div class="col" style="flex:1.4;">
+      <div style="width:32px;height:32px;background:var(--color-background-tertiary);border:0.5px solid var(--color-border-tertiary);display:flex;align-items:center;justify-content:center;font-size:9px;color:var(--color-text-tertiary);margin-bottom:8px;">LOGO</div>
+      <div style="font-size:13px;font-weight:500;">Steeles Paint</div>
+      <div style="font-size:9px;color:var(--color-text-secondary);letter-spacing:2px;margin-bottom:10px;">DÉCOR STORE</div>
+      <div style="font-size:11px;color:var(--color-text-secondary);line-height:1.8;">4190 Steeles Ave. West<br>Woodbridge Ontario L4L 3S8<br><br>Tel: 416-743-4040<br>info@steelespaint.com</div>
+    </div>
+    <div class="col" style="flex:1;">
+      <div class="label" style="font-weight:500;">Products</div>
+      <div style="font-size:11px;color:var(--color-text-secondary);line-height:2;">Commercial Paint<br>Exterior Paint<br>Interior Paint<br>Lacquers<br>Paint Tools & Accessories<br>Painter Gear & Safety<br>Primer<br>Specialty Paint<br>Stains<br><span style="color:var(--color-text-primary);font-weight:500;">Wallpaper</span></div>
+    </div>
+    <div class="col" style="flex:1;">
+      <div class="label" style="font-weight:500;">Services</div>
+      <div style="font-size:11px;color:var(--color-text-secondary);line-height:2;">Custom Caulking<br>Custom Spray Paint<br>Decorating Consultation<br>Paint & Stain Matching<br>Spray Machine Repair</div>
+    </div>
+    <div class="col" style="flex:1;">
+      <div class="label" style="font-weight:500;">Help</div>
+      <div style="font-size:11px;color:var(--color-text-secondary);line-height:2;">About Us<br>Find a Painter<br>How to Videos<br>Contact</div>
+    </div>
+  </div>
+
+  <!-- FOOTER MID -->
+  <div class="row" style="background:var(--color-background-secondary);">
+    <div class="col" style="flex:1.4;">
+      <div style="font-size:13px;font-weight:500;">Need Help? Ask HUEY.</div>
+      <div style="font-size:11px;color:var(--color-text-secondary);margin-top:8px;">© Steeles Paint 2026</div>
+    </div>
+    <div class="col" style="flex:1;">
+      <div class="label" style="font-weight:500;">Store Hours</div>
+      <div style="font-size:11px;color:var(--color-text-secondary);line-height:1.9;">Monday – Friday<br>6:30 a.m. – 4:00 p.m.<br><br>Saturday<br>7:30 a.m. – 3:00 p.m.<br><br>Sunday – Closed</div>
+    </div>
+    <div class="col" style="flex:1;">
+      <div class="label" style="font-weight:500;">Spray Centre Hours</div>
+      <div style="font-size:11px;color:var(--color-text-secondary);line-height:1.9;">Monday – Friday<br>7:00 a.m. – 4:00 p.m.<br><br>Saturday & Sunday<br>Closed</div>
+    </div>
+    <div class="col" style="flex:0.8;display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap;">
+      <div style="width:28px;height:28px;border:0.5px solid var(--color-border-secondary);display:flex;align-items:center;justify-content:center;font-size:9px;color:var(--color-text-tertiary);">X</div>
+      <div style="width:28px;height:28px;border:0.5px solid var(--color-border-secondary);display:flex;align-items:center;justify-content:center;font-size:9px;color:var(--color-text-tertiary);">YT</div>
+      <div style="width:28px;height:28px;border:0.5px solid var(--color-border-secondary);display:flex;align-items:center;justify-content:center;font-size:9px;color:var(--color-text-tertiary);">IG</div>
+      <div style="width:28px;height:28px;border:0.5px solid var(--color-border-secondary);display:flex;align-items:center;justify-content:center;font-size:9px;color:var(--color-text-tertiary);">FB</div>
+      <div style="width:28px;height:28px;border:0.5px solid var(--color-border-secondary);display:flex;align-items:center;justify-content:center;font-size:9px;color:var(--color-text-tertiary);">MAP</div>
+    </div>
+  </div>
+
+  <!-- FOOTER BOTTOM -->
+  <div class="row" style="padding:10px 20px;background:var(--color-background-secondary);">
+    <div style="font-size:10px;color:var(--color-text-tertiary);">Service Areas: Toronto | Vaughan | Woodbridge | Richmond Hill | North York | Brampton | Mississauga</div>
+  </div>
+
+</div>
+
+</body>
+</html>
